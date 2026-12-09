@@ -47,7 +47,7 @@ dataset/temp/
 logs/
 
 # ML model files
-*.h5
+# *.h5
 *.hdf5
 *.keras
 *.pth
