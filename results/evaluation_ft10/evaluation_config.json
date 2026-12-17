@@ -1,0 +1,24 @@
+{
+  "experiment": "DenseNet121 FT-10",
+  "n_splits": 5,
+  "fold_source": "Fold column from preprocessed_manifest.csv; no new split",
+  "grouping": "PatientID",
+  "fine_tune_last_n_layers": 10,
+  "input_shape": [
+    224,
+    224,
+    3
+  ],
+  "input_dtype": "float32",
+  "already_densenet_preprocessed": true,
+  "preprocess_again": false,
+  "checkpoint_name": "best_stage2.weights.h5",
+  "models_dir": "/content/drive/MyDrive/lung-nodule-classification/models/densenet121_ft10",
+  "manifest_file": "/content/drive/MyDrive/lung-nodule-classification/dataset/04_preprocessed/preprocessed_manifest.csv",
+  "threshold": 0.5,
+  "batch_size": 32,
+  "created_utc": "2026-12-16T16:03:49.034714+00:00",
+  "tensorflow_version": "2.21.0",
+  "numpy_version": "2.4.6",
+  "pandas_version": "2.2.3"
+}
