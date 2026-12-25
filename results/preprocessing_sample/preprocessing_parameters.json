@@ -1,0 +1,73 @@
+{
+  "PROJECT_ROOT": "/Users/rivan/Kuliah/Skripsi/lung-nodule-classification",
+  "SAMPLE_SERIES_UID": "1.3.6.1.4.1.14519.5.2.1.6279.6001.616033753016904899083676284739",
+  "PatientID": "LIDC-IDRI-0188",
+  "TAHAP 1 RescaleSlope": 1.0,
+  "TAHAP 1 RescaleIntercept": -1024.0,
+  "TAHAP 2 window": "lung HU_MIN=-1350.0 HU_MAX=150.0",
+  "TAHAP 2 level (setara)": -600.0,
+  "TAHAP 2 width (setara)": 1500.0,
+  "TAHAP 2 adaptive": "tidak dipakai",
+  "TAHAP 3 scaling": "ke [0, 1]",
+  "TAHAP 4 channel": "replikasi grayscale ke 3 kanal",
+  "TAHAP 5 fungsi": "tf.keras.applications.densenet.preprocess_input",
+  "TAHAP 5 mode internal": "torch (mean/std ImageNet) - diverifikasi Cell 15",
+  "TAHAP 5 mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "TAHAP 5 std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "ImageNet Resize/CenterCrop": "TIDAK dipakai (disengaja)",
+  "Ukuran input": "224 x 224",
+  "Representasi 2D": "satu axial slice dari crop 3D",
+  "Aturan slice": "geometric_lower_middle -> (n-1)//2",
+  "Margin-mm kandidat": [
+    0.0,
+    3.0,
+    5.0,
+    8.0
+  ],
+  "Margin-px pembanding": [
+    0,
+    16,
+    32
+  ],
+  "Margin dipakai (PLACEHOLDER, belum dikunci)": 0,
+  "Margin final": "BELUM DIKUNCI - menunggu audit penuh di PC Lab",
+  "Fungsi audit reusable": "evaluate_margin_candidates()",
+  "Konvensi bbox": "transposed (BBox_X=baris, BBox_Y=kolom)",
+  "Urutan slice": "ascending ImagePositionPatient pada normal (k=0 inferior)",
+  "Jumlah slice volume": 113,
+  "Ukuran image": "512 x 512",
+  "Pixel spacing (mm)": "0.703125 x 0.703125",
+  "Slice spacing (mm)": 2.5,
+  "Slice thickness (mm)": 2.5,
+  "ImageOrientationPatient": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+  ],
+  "Audit: seri diproses": 2,
+  "Audit: cluster diproses": 25,
+  "Audit: total cluster di annotation": 837,
+  "Python": "3.11.9",
+  "Library": {
+    "pandas": "2.2.3",
+    "numpy": "2.2.6",
+    "pydicom": "3.0.1",
+    "openpyxl": "3.1.5",
+    "scipy": "1.14.1",
+    "skimage": "0.24.0",
+    "matplotlib": "3.9.4",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1"
+  }
+}

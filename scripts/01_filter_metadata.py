@@ -6,7 +6,7 @@ import pandas as pd
 # 1. KONFIGURASI
 # ============================================================
 
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parents[1] / "dataset" / "00_metadata"
 
 METADATA_FILE = BASE_DIR / "metadata.xlsx"
 OUTPUT_FILE = BASE_DIR / "ct_annotated_metadata.xlsx"

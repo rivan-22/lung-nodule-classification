@@ -8,16 +8,18 @@ import pylidc as pl
 # CONFIG
 # ============================================================
 
-BASE_DIR = r"C:\230016_rivan\source-code2020"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATASET_DIR = os.path.join(BASE_DIR, "dataset")
 
 METADATA_FILE = os.path.join(
     DATASET_DIR,
+    "00_metadata",
     "ct_only_metadata.xlsx"
 )
 
 OUTPUT_FILE = os.path.join(
     DATASET_DIR,
+    "02_annotations",
     "pylidc_nodules_extracted.xlsx"
 )
 
@@ -63,7 +65,7 @@ print("\n[1] Membaca metadata CT...")
 if not os.path.exists(METADATA_FILE):
     raise FileNotFoundError(
         f"\nFile tidak ditemukan:\n{METADATA_FILE}\n\n"
-        "Pastikan ct_only_metadata.xlsx berada di folder dataset."
+        "Pastikan ct_only_metadata.xlsx berada di folder dataset/00_metadata."
     )
 
 metadata = pd.read_excel(METADATA_FILE)

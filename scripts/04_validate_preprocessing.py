@@ -216,6 +216,11 @@ class CtSeries:
 # ---------------------------------------------------------------------------
 # 4. FUNGSI INTI PREPROCESSING (sama dengan notebook utama)
 # ---------------------------------------------------------------------------
+def apply_window(hu: np.ndarray, hu_min: float, hu_max: float) -> np.ndarray:
+    """TAHAP 2+3: lung window lalu scaling ke [0, 1]."""
+    if hu_max <= hu_min:
+        raise ValueError(f"hu_max harus > hu_min, diterima {hu_min}..{hu_max}")
+    return np.clip((hu - hu_min) / (hu_max - hu_min), 0.0, 1.0).astype(np.float32)
 
 def map_bbox(x0, x1, y0, y1, convention: str, n_rows: int, n_cols: int):
     """BBox annotation -> (baris_min, baris_max, kolom_min, kolom_max)."""
@@ -226,13 +231,6 @@ def map_bbox(x0, x1, y0, y1, convention: str, n_rows: int, n_cols: int):
     else:
         raise ValueError(f"konvensi tidak dikenal: {convention!r}")
     return max(0, r0), min(n_rows - 1, r1), max(0, c0), min(n_cols - 1, c1)
-
-
-def apply_window(hu: np.ndarray, hu_min: float, hu_max: float) -> np.ndarray:
-    """TAHAP 2+3: lung window lalu scaling ke [0, 1]."""
-    if hu_max <= hu_min:
-        raise ValueError(f"hu_max harus > hu_min, diterima {hu_min}..{hu_max}")
-    return np.clip((hu - hu_min) / (hu_max - hu_min), 0.0, 1.0).astype(np.float32)
 
 
 def middle_index(n_slices: int) -> int:

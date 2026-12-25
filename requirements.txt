@@ -24,5 +24,9 @@ jupyterlab==4.3.4
 nbconvert==7.16.6
 ipykernel==6.29.5
 
+# --- ekstraksi anotasi nodul: scripts/03_extract_pylidc_nodules.py ---
+# Versi di PC Lab tidak tercatat, jadi tidak di-pin.
+pylidc
+
 # --- unduh DICOM dari IDC 
 idc-index==0.12.5

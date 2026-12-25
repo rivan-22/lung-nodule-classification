@@ -8,11 +8,11 @@ from idc_index import IDCClient
 # KONFIGURASI
 # ============================================================
 
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parents[1] / "dataset" / "00_metadata"
 
 METADATA_FILE = BASE_DIR / "ct_only_metadata.xlsx"
 
-DOWNLOAD_DIR = BASE_DIR / "raw" / "lidc_idri"
+DOWNLOAD_DIR = BASE_DIR.parent / "01_raw" / "lidc_idri"
 
 
 # ------------------------------------------------------------
@@ -65,7 +65,7 @@ print(
 if len(series_uids) != 306:
 
     raise ValueError(
-        f"Series UID yang ditemukan bukan 385, "
+        f"Series UID yang ditemukan bukan 306, "
         f"tetapi {len(series_uids)}."
     )
 
@@ -170,7 +170,7 @@ print(
 
 
 # ============================================================
-# CEK APAKAH SEMUA 385 TERSEDIA
+# CEK APAKAH SEMUA 306 TERSEDIA
 # ============================================================
 
 found_uids = set(
