@@ -183,6 +183,10 @@ class CtSeries:
         self.slice_normal = normal
         self.projections = positions @ normal
         self.order = np.argsort(self.projections, kind="stable")
+        # Posisi ganda dihitung satu irisan, sama seperti pylidc. Tanpa ini,
+        # semua k setelahnya bergeser (terjadi pada LIDC-IDRI-0085).
+        pos = self.projections[self.order]
+        self.order = self.order[np.r_[True, np.diff(pos) > 1e-3]]
         diffs = np.diff(self.projections[self.order])
         if len(diffs) and diffs.min() < -1e-6:
             raise ValueError(f"Urutan slice tidak monoton ({uid}).")

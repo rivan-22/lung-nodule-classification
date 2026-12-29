@@ -130,7 +130,7 @@ def unique_values(headers, tag, default=None):
 
 
 def header_row(uid, s):
-    h, gaps = s.headers[0], np.diff(s.projections[s.order])
+    h, gaps = s.headers[0], np.diff(np.sort(s.projections))
     slopes = unique_values(s.headers, "RescaleSlope", 1.0)
     inters = unique_values(s.headers, "RescaleIntercept", 0.0)
     text = lambda t: str(getattr(h, t, "") or "")  # noqa: E731
