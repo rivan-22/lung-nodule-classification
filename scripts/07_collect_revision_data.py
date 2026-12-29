@@ -100,6 +100,14 @@ def read_contours(ann_ids: list[int], uid: str):
     return readers, {k: max(v, 0.0) / len(readers) for k, v in total.items()}, count
 
 
+def mid_contours(contours):
+    """Kontur di irisan tengah saja: per nodul, satu daftar kontur per radiolog."""
+    return {nid: [cs for r in v["readers"]
+                  if (cs := [{"inclusion": c["inclusion"], "points": c["points"]}
+                             for c in r["contours"] if c["k"] == v["k_mid"]])]
+            for nid, v in contours.items()}
+
+
 def check_bbox(readers, row):
     pts = np.array([p for r in readers for c in r["contours"] for p in c["points"]])
     ks = [c["k"] for r in readers for c in r["contours"]]
@@ -288,6 +296,8 @@ def main():
     pd.DataFrame(areas_out).to_csv(a.out / "slice_areas.csv", index=False)
     pd.DataFrame(summary).to_csv(a.out / "nodule_summary.csv", index=False)
     (a.out / "contours.json").write_text(json.dumps(contours), encoding="utf-8")
+    (a.out / "contours_mid_slice.json").write_text(
+        json.dumps(mid_contours(contours)), encoding="utf-8")
     if headers:
         pd.DataFrame(headers).to_csv(a.out / "series_headers.csv", index=False)
     if image_ids:

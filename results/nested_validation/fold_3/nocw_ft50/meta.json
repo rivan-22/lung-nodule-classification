@@ -1,0 +1,13 @@
+{
+  "outer_fold": 3,
+  "run": "nocw_ft50",
+  "fine_tune_last_n": 50,
+  "class_weight": null,
+  "trainable_params": 1061889,
+  "epochs_run": 20,
+  "best_epoch": 19,
+  "train_loss_clean": 0.25370898842811584,
+  "train_acc_clean": 0.8971962332725525,
+  "inner_val_loss": 0.31055131554603577,
+  "inner_val_acc": 0.8659793734550476
+}

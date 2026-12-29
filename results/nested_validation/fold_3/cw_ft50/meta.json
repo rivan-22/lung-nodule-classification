@@ -1,0 +1,16 @@
+{
+  "outer_fold": 3,
+  "run": "cw_ft50",
+  "fine_tune_last_n": 50,
+  "class_weight": {
+    "0": 0.6743697478991597,
+    "1": 1.9337349397590362
+  },
+  "trainable_params": 1061889,
+  "epochs_run": 15,
+  "best_epoch": 10,
+  "train_loss_clean": 0.3331736624240875,
+  "train_acc_clean": 0.8847352266311646,
+  "inner_val_loss": 0.3586078882217407,
+  "inner_val_acc": 0.8556700944900513
+}

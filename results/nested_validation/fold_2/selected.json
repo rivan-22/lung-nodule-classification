@@ -1,0 +1,13 @@
+{
+  "outer_fold": 2,
+  "inner_val_fold": 3,
+  "fine_tune_last_n": 30,
+  "selected": "cw_ft30",
+  "selected_nocw": "nocw_ft30",
+  "inner_val_loss": {
+    "0": 0.4390479028224945,
+    "10": 0.4393550455570221,
+    "30": 0.43896397948265076,
+    "50": 0.4398786425590515
+  }
+}
