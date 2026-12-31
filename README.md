@@ -30,7 +30,7 @@ Kode skripsi: klasifikasi nodul benign/malignant dari citra CT, 5-fold cross val
 | FT-50 | `07_finetuning_ablation_ft50.ipynb` |
 | FT-10/30/50 dengan BatchNorm beku | `08_training_bn_frozen.ipynb` |
 | Training ulang dengan inner validation dan outer test (revisi); hasil di `results/nested_validation` | `09_training_nested_validation.ipynb` |
-| Grad-CAM dan occlusion pada outer test, 524 nodul (revisi, belum dijalankan) | `11_gradcam_occlusion_nested.ipynb` |
+| Grad-CAM dan occlusion pada outer test, 524 nodul (revisi); hasil di `results/xai_nested` | `11_gradcam_occlusion_nested.ipynb`, kontrol persegi tengah: `scripts/08_center_occlusion.py` |
 
 ## Lingkungan
 

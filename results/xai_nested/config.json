@@ -1,0 +1,26 @@
+{
+  "selected": {
+    "1": "cw_frozen",
+    "2": "cw_ft30",
+    "3": "cw_ft50",
+    "4": "cw_ft50",
+    "5": "cw_ft50"
+  },
+  "target": "logit malignant",
+  "layers": {
+    "conv5": "conv5_block16_concat",
+    "conv4": "conv4_block24_concat"
+  },
+  "main_layer": "conv5",
+  "fractions": [
+    0.2,
+    0.4,
+    0.6,
+    0.8
+  ],
+  "n_random": 100,
+  "blur": "average 21x21",
+  "seed": 42,
+  "tensorflow": "2.22.0",
+  "keras": "3.15.1"
+}
